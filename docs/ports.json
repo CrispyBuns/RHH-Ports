@@ -3456,13 +3456,13 @@
       "min_glibc": null
     },
     "source": {
-      "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/soh/soh/screenshot.png",
-      "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/soh/soh/README.md",
-      "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/soh.zip",
-      "date_updated": "2026-12-07T16:29",
+      "screenshot_url": "https://raw.githubusercontent.com/CrispyBuns/RHH-Ports/main/ports/released/harbourmasters/soh/soh/screenshot.png",
+      "readme_url": "https://raw.githubusercontent.com/CrispyBuns/RHH-Ports/main/ports/released/harbourmasters/soh/soh/README.md",
+      "download_url": "https://github.com/CrispyBuns/RHH-Ports/releases/download/ports-latest/soh.zip",
+      "date_updated": "2026-12-16T17:08",
       "first_seen": "2025-11-11",
-      "md5": "792bce4889eaa2f01f07ab1e3243c331",
-      "size": 60649730,
+      "md5": "6e7fb5cdfb26d1fe5364a4c2648ed2aa",
+      "size": 60649649,
       "lifetime_downloads": 860,
       "last_commit": "[SOH] Update to 9.3.2"
     }
