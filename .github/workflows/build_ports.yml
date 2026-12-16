@@ -212,12 +212,17 @@ jobs:
       - name: Build port
         id: build
         continue-on-error: ${{ inputs.port == '' || inputs.port == 'all' }}
+        env:
+          RUSTY_ROM_TOKEN: ${{ matrix.port.id == 'rusty' && secrets.RUSTY_ROM_TOKEN || '' }}
         run: |
           set -uo pipefail
           FORCE="${{ inputs.force-build }}"
           : "${FORCE:=false}"
           id='${{ matrix.port.id }}'
           port_dir=$(jq -r --arg id "$id" '.ports[$id].port_dir' buildtools/registry.json)
+          upstream_repo=$(jq -r --arg id "$id" '.ports[$id].upstream_repo' buildtools/registry.json)
+          export REPO_URL="https://github.com/$upstream_repo.git"
+          export REF='${{ matrix.port.upstream_sha }}'
 
           # failure-issues attaches this log's tail.
           mkdir -p _ci/status

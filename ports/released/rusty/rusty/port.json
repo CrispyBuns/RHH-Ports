@@ -1,0 +1,34 @@
+{
+  "version": 4,
+  "name": "rusty.zip",
+  "items": [
+    "Rusty.sh",
+    "rusty"
+  ],
+  "items_opt": [],
+  "attr": {
+    "title": "Rusty",
+    "porter": [
+      "CrispyBuns"
+    ],
+    "desc": "A recompilation of Rusty, a PC-98 action platform game. Play as a vampire hunter and battle monsters across challenging stages.",
+    "desc_md": null,
+    "inst": "Place the required original game files in `gamedata`. See `gamedata/README.txt` for the exact file names and requirements.",
+    "inst_md": null,
+    "genres": [
+      "action",
+      "platformer"
+    ],
+    "image": null,
+    "rtr": false,
+    "exp": false,
+    "runtime": [],
+    "store": [],
+    "availability": "paid",
+    "reqs": [],
+    "arch": [
+      "aarch64"
+    ],
+    "min_glibc": null
+  }
+}

@@ -1,5 +1,8 @@
 FROM rhh-base
 
+RUN apt-get update && apt-get install -y --no-install-recommends python3 \
+ && rm -rf /var/lib/apt/lists/*
+
 # Rusty's windowed runtime uses SDL3. Install upstream SDL3 headers/CMake
 # metadata for linking, but ship the PortMaster SDL3-to-SDL2 shim at runtime.
 ARG SDL3_TAG=release-3.2.30
@@ -7,6 +10,7 @@ RUN git clone --depth 1 --branch "$SDL3_TAG" https://github.com/libsdl-org/SDL.g
  && cmake -S /tmp/SDL3 -B /tmp/SDL3/build -G Ninja -DCMAKE_BUILD_TYPE=Release \
         -DSDL_SHARED=ON -DSDL_STATIC=OFF -DSDL_TEST_LIBRARY=OFF -DSDL_TESTS=OFF \
         -DSDL_X11=OFF -DSDL_WAYLAND=OFF -DSDL_KMSDRM=OFF \
+        -DSDL_UNIX_CONSOLE_BUILD=ON \
         -DSDL_ALSA=OFF -DSDL_PULSEAUDIO=OFF \
  && cmake --build /tmp/SDL3/build --parallel \
  && cmake --install /tmp/SDL3/build \
@@ -38,6 +42,6 @@ RUN git clone --depth 1 --branch "$SHADERC_TAG" https://github.com/google/shader
  && cd /tmp/shaderc \
  && ./utils/git-sync-deps \
  && cmake -S . -B build -G Ninja -DSHADERC_SKIP_TESTS=ON -DSHADERC_SKIP_EXAMPLES=ON \
- && cmake --build build --target glslc --parallel \
- && install -m 0755 build/glslc /usr/local/bin/glslc \
+ && cmake --build build --target glslc_exe --parallel \
+ && install -m 0755 build/glslc/glslc /usr/local/bin/glslc \
  && rm -rf /tmp/shaderc
