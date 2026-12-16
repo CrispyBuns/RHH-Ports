@@ -1,0 +1,251 @@
+
+name: Rusty ARM64 PortMaster Build
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/rusty.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-rusty:
+    name: Build Rusty for RG35XX-H
+    runs-on: ubuntu-22.04
+    timeout-minutes: 180
+
+    steps:
+      - name: Checkout Rusty source
+        uses: actions/checkout@v4
+        with:
+          repository: karmasugar/rusty-bin
+          path: rusty-src
+
+      - name: Checkout private game data
+        uses: actions/checkout@v4
+        with:
+          repository: CrispyBuns/Rusty-Rom
+          token: ${{ secrets.RUSTY_ROM_TOKEN }}
+          path: rom-assets
+
+      - name: Set up ARM64 build environment
+        uses: uraimo/run-on-arch-action@v2
+        with:
+          arch: aarch64
+          distro: ubuntu20.04
+          githubToken: ${{ github.token }}
+
+          install: |
+            apt-get update
+            apt-get install -y \
+              build-essential \
+              git curl wget zip unzip \
+              cmake ninja-build pkg-config \
+              python3 python3-pip \
+              ca-certificates \
+              libasound2-dev \
+              libpulse-dev \
+              libudev-dev \
+              libxkbcommon-dev \
+              libwayland-dev \
+              libdecor-0-dev \
+              libegl1-mesa-dev \
+              libgles2-mesa-dev \
+              glslc \
+              wayland-protocols
+
+          run: |
+            set -euxo pipefail
+
+            cd /github/workspace/rusty-src
+
+            # Install modern CMake
+            wget https://github.com/Kitware/CMake/releases/download/v3.31.3/cmake-3.31.3-linux-aarch64.sh
+
+            chmod +x cmake-3.31.3-linux-aarch64.sh
+
+            ./cmake-3.31.3-linux-aarch64.sh \
+              --prefix=/usr/local \
+              --exclude-subdir \
+              --skip-license
+
+            cmake --version
+
+            # Install uv and Python dependencies
+            curl -LsSf https://astral.sh/uv/install.sh | sh
+
+            export PATH="$HOME/.local/bin:$PATH"
+
+            uv sync
+
+            # Prepare game files
+            mkdir -p roms
+            mkdir -p build/files/ja
+            mkdir -p build/files/base
+            mkdir -p build/unpacked/ja
+            mkdir -p build/unpacked/base
+
+            cp /github/workspace/rom-assets/rusty.hdi roms/
+            cp /github/workspace/rom-assets/english.hdi roms/
+            cp /github/workspace/rom-assets/font.rom roms/FONT.ROM
+            cp /github/workspace/rom-assets/ym2608_adpcm_rom.bin roms/
+
+            # Extract Japanese original
+            uv run python tools/extract.py \
+              roms/rusty.hdi \
+              -o build/files/ja
+
+            uv run python tools/lz_unpack.py \
+              build/files/ja/RUSTY \
+              build/unpacked/ja \
+              --copy-plain
+
+            uv run python tools/exepack.py build/unpacked/ja
+
+            # Extract English translation
+            uv run python tools/extract.py \
+              roms/english.hdi \
+              -o build/files/base
+
+            uv run python tools/lz_unpack.py \
+              build/files/base \
+              build/unpacked/base \
+              --copy-plain
+
+            uv run python tools/exepack.py build/unpacked/base
+
+            # Verify required files
+            test -f build/unpacked/ja/BOOT.COM
+            test -f build/unpacked/base/BOOT.COM
+
+            # Build SDL3
+            cd /tmp
+
+            git clone \
+              --depth 1 \
+              --branch release-3.2.8 \
+              https://github.com/libsdl-org/SDL.git SDL3
+
+            cmake -S SDL3 -B SDL3/build -G Ninja \
+              -DCMAKE_BUILD_TYPE=Release \
+              -DCMAKE_INSTALL_PREFIX=/usr/local \
+              -DSDL_SHARED=ON \
+              -DSDL_STATIC=OFF \
+              -DSDL_TEST=OFF \
+              -DSDL_WAYLAND=ON \
+              -DSDL_X11=OFF \
+              -DSDL_KMSDRM=OFF \
+              -DSDL_OPENGLES=ON
+
+            cmake --build SDL3/build --parallel 4
+            cmake --install SDL3/build
+            ldconfig
+
+            # Return to Rusty source
+            cd /github/workspace/rusty-src
+
+            # Apply RG35XX-H Cortex-A53 optimizations
+            sed -i \
+              's/set(C_WARNINGS -Wall -Wextra -Werror)/set(C_WARNINGS -Wall -Wextra)/' \
+              CMakeLists.txt
+
+            sed -i \
+              's/set(C_OPTIONS -O2 ${C_WARNINGS})/set(C_OPTIONS -O3 -ffast-math -flto -mcpu=cortex-a53 ${C_WARNINGS})/' \
+              CMakeLists.txt
+
+            sed -i \
+              's/target_compile_options(rusty_sound PRIVATE -O2 -w)/target_compile_options(rusty_sound PRIVATE -O3 -ffast-math -flto -mcpu=cortex-a53 -w)/' \
+              CMakeLists.txt
+
+            # Configure ARM64 release
+            cmake --preset linux-release \
+              -DRUSTY_ENGLISH=ON \
+              -DCMAKE_C_FLAGS="-O3 -ffast-math -flto -mcpu=cortex-a53" \
+              -DCMAKE_CXX_FLAGS="-O3 -ffast-math -flto -mcpu=cortex-a53" \
+              -DCMAKE_EXE_LINKER_FLAGS="-flto -mcpu=cortex-a53"
+
+            # Compile recomp-generated game code and runtime
+            cmake --build --preset linux-release --parallel 4
+
+            # Create release package
+            cpack --preset linux-release
+
+            # Prepare PortMaster directory
+            mkdir -p /github/workspace/dist/rusty
+
+            tar -xzf build/packages/rusty-*-linux-arm64.tar.gz \
+              --strip-components=1 \
+              -C /github/workspace/dist/rusty
+
+            # Include original game data and ROMs
+            mkdir -p /github/workspace/dist/rusty/roms
+
+            cp roms/rusty.hdi /github/workspace/dist/rusty/roms/
+            cp roms/english.hdi /github/workspace/dist/rusty/roms/
+            cp roms/FONT.ROM /github/workspace/dist/rusty/roms/
+            cp roms/ym2608_adpcm_rom.bin /github/workspace/dist/rusty/roms/
+
+            # Verify executable
+            test -x /github/workspace/dist/rusty/rusty
+
+            file /github/workspace/dist/rusty/rusty
+
+      - name: Create PortMaster launcher
+        shell: bash
+        run: |
+          mkdir -p dist
+
+          cat > dist/Rusty.sh <<'EOF'
+          #!/bin/bash
+
+          XDG_DATA_HOME=${XDG_DATA_HOME:-$HOME/.local/share}
+
+          if [ -d "/opt/system/Tools/PortMaster/" ]; then
+            controlfolder="/opt/system/Tools/PortMaster"
+          elif [ -d "/opt/tools/PortMaster/" ]; then
+            controlfolder="/opt/tools/PortMaster"
+          else
+            controlfolder="$XDG_DATA_HOME/PortMaster"
+          fi
+
+          source "$controlfolder/control.txt"
+          [ -f "${controlfolder}/mod_${CFW_NAME}.txt" ] && source "${controlfolder}/mod_${CFW_NAME}.txt"
+
+          get_controls
+
+          GAMEDIR="/$directory/ports/rusty"
+          GAME="$GAMEDIR/rusty"
+
+          cd "$GAMEDIR"
+
+          > "$GAMEDIR/log.txt"
+          exec > >(tee "$GAMEDIR/log.txt") 2>&1
+
+          export SDL_GAMECONTROLLERCONFIG="$sdl_controllerconfig"
+          export LD_LIBRARY_PATH="$GAMEDIR/lib:$LD_LIBRARY_PATH"
+
+          $GPTOKEYB "$GAME" &
+          pm_platform_helper "$GAME" > /dev/null
+
+          "$GAME" "$GAMEDIR/roms/english.hdi"
+
+          pm_finish
+          EOF
+
+          chmod +x dist/Rusty.sh
+
+      - name: Package PortMaster ZIP
+        shell: bash
+        run: |
+          cd dist
+          zip -r Rusty-PortMaster.zip Rusty.sh rusty/
+
+      - name: Upload ARM64 PortMaster build
+        uses: actions/upload-artifact@v4
+        with:
+          name: Rusty-RG35XX-H-PortMaster
+          path: dist/Rusty-PortMaster.zip
+          if-no-files-found: error
+          retention-days: 30
