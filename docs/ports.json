@@ -3414,12 +3414,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/CrispyBuns/RHH-Ports/main/ports/released/rusty/rusty/screenshot.jpg",
       "readme_url": "",
       "download_url": "https://github.com/CrispyBuns/RHH-Ports/releases/download/ports-latest/rusty.zip",
-      "date_updated": "2026-12-17T05:09",
+      "date_updated": "2026-12-17T16:59",
       "first_seen": "2026-12-16",
-      "md5": "fd81517547c69d1047febd5fedaf159f",
-      "size": 2975619,
+      "md5": "ac11baf19c4e1dc199be0984ea2a636d",
+      "size": 2976061,
       "lifetime_downloads": 2,
-      "last_commit": "[RUSTY] Prepare ARM64 PortMaster release"
+      "last_commit": "[RUSTY] Update to 54d78b2"
     }
   },
   {
