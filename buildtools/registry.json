@@ -107,6 +107,14 @@
       "track": "release",
       "commit_prefix": "PAPERBOAT",
       "artifacts": ["Paperboat", "paperboat.o2r", "gamecontrollerdb.txt", "config.yml", "assets.zip", "libs"]
+    },
+    "rusty": {
+      "port_dir": "buildtools/ports/rusty",
+      "target_dirs": ["ports/released/rusty/rusty"],
+      "upstream_repo": "karmasugar/rusty-bin",
+      "upstream_branch": "main",
+      "commit_prefix": "RUSTY",
+      "artifacts": ["rusty", "rusty.sh", "libs", "gamedata/README.txt", "README.txt", "portable.txt", "LICENSE"]
     }
   },
   "runtimes": {
