@@ -5048,15 +5048,15 @@
       "min_glibc": "2.41"
     },
     "source": {
-      "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/zelda-dusklight/zelda-dusklight/screenshot.png",
-      "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/zelda-dusklight/zelda-dusklight/README.md",
-      "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/zelda-dusklight.zip",
-      "date_updated": "2026-12-14T20:25",
+      "screenshot_url": "https://raw.githubusercontent.com/CrispyBuns/RHH-Ports/main/ports/released/zelda-dusklight/zelda-dusklight/screenshot.png",
+      "readme_url": "https://raw.githubusercontent.com/CrispyBuns/RHH-Ports/main/ports/released/zelda-dusklight/zelda-dusklight/README.md",
+      "download_url": "https://github.com/CrispyBuns/RHH-Ports/releases/download/ports-latest/zelda-dusklight.zip",
+      "date_updated": "2026-12-18T11:09",
       "first_seen": "2026-05-12",
-      "md5": "0c32450fa76eff0edde9b0de91efb917",
-      "size": 39937777,
+      "md5": "40a2a544b4d05a29249fb45ad1b5fc5f",
+      "size": 39980819,
       "lifetime_downloads": 986,
-      "last_commit": "De-slopify comments and be consistent across the entire repository"
+      "last_commit": "[DUSKLIGHT] Update to v2.0.4"
     }
   },
   {
