@@ -8,5 +8,4 @@ Place your own legally obtained Rusty game files in this folder:
 - ym2608_adpcm_rom.bin — YM2608 rhythm ROM (8192 bytes)
 
 The launcher starts english.hdi when present; otherwise it starts rusty.hdi.
-Keep these files in this gamedata folder. They are not included in this port
-package and are not distributed by this repository.
+These files are not included in this package or distributed by this repository.
