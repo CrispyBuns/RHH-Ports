@@ -41,12 +41,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/am2r/am2r/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/am2r/am2r/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/am2r.zip",
-      "date_updated": "2026-12-14T20:23",
+      "date_updated": "2026-12-18T12:07",
       "first_seen": "2025-05-18",
-      "md5": "88deac23fd17a7cc024cadb13b757002",
-      "size": 34989183,
-      "lifetime_downloads": 608,
-      "last_commit": "De-slopify comments and be consistent across the entire repository"
+      "md5": "3751911ab5f7f942ffd819ae804198ab",
+      "size": 34989294,
+      "lifetime_downloads": 616,
+      "last_commit": "[AM2R] Download with PortMaster's CA certificates and fix the music space check"
     }
   },
   {
@@ -3466,12 +3466,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/sm64-ghostship/sm64-ghostship/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/sm64-ghostship/sm64-ghostship/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/sm64-ghostship.zip",
-      "date_updated": "2026-12-14T20:24",
+      "date_updated": "2026-12-17T19:00",
       "first_seen": "2026-01-18",
-      "md5": "e6e1d6d3c815b8d35e970a02529cf1fd",
-      "size": 7336134,
-      "lifetime_downloads": 755,
-      "last_commit": "De-slopify comments and be consistent across the entire repository"
+      "md5": "bd3446b60edcf3bd34187c756c2a05c6",
+      "size": 9810816,
+      "lifetime_downloads": 757,
+      "last_commit": "[GHOSTSHIP] Generate sm64.o2r with Torch in the patcher before launch"
     }
   },
   {
@@ -3512,12 +3512,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/soh/soh/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/soh/soh/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/soh.zip",
-      "date_updated": "2026-12-17T16:14",
+      "date_updated": "2026-12-20T10:49",
       "first_seen": "2025-11-11",
-      "md5": "dead8c481197ce657c136496ce1f0c0f",
-      "size": 60649710,
-      "lifetime_downloads": 909,
-      "last_commit": "[SOH] Stop Anchor from connecting on launch"
+      "md5": "f417205f2071d9ea3c525699635d8f4e",
+      "size": 60654316,
+      "lifetime_downloads": 923,
+      "last_commit": "[SOH] Update to 9.3.3"
     }
   },
   {
@@ -3558,12 +3558,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/soh2/soh2/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/soh2/soh2/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/soh2.zip",
-      "date_updated": "2026-12-14T20:24",
+      "date_updated": "2026-12-17T19:04",
       "first_seen": "2025-11-11",
-      "md5": "639a415daf6e19481fb17ceca4f84cfb",
-      "size": 15523003,
-      "lifetime_downloads": 643,
-      "last_commit": "De-slopify comments and be consistent across the entire repository"
+      "md5": "2d74f2be8f4823b8166827e54521c23e",
+      "size": 15522995,
+      "lifetime_downloads": 647,
+      "last_commit": "[SOH2] Point the README at the RHH-Ports autobuilder"
     }
   },
   {
@@ -4090,12 +4090,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/spaghettikart/spaghettikart/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/spaghettikart/spaghettikart/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/spaghettikart.zip",
-      "date_updated": "2026-12-14T20:50",
+      "date_updated": "2026-12-17T23:56",
       "first_seen": "2026-01-25",
-      "md5": "4a7909846af87ad6e150a19a838d1d35",
-      "size": 12875569,
-      "lifetime_downloads": 581,
-      "last_commit": "Clean up more comments and documentation, deduplicate build scripts"
+      "md5": "32c88baaf62b52d0456e952badeab71a",
+      "size": 13634382,
+      "lifetime_downloads": 585,
+      "last_commit": "[SPAGHETTIKART] Regenerate mk64.o2r whenever Spaghettify or spaghetti.o2r is newer"
     }
   },
   {
@@ -4208,12 +4208,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/valleycore/valleycore/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/valleycore/valleycore/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/valleycore.zip",
-      "date_updated": "2026-12-14T20:25",
+      "date_updated": "2026-12-18T12:09",
       "first_seen": "2025-11-29",
-      "md5": "ebf78e5182176279ee08f232c1fe9d63",
-      "size": 2097408,
-      "lifetime_downloads": 503,
-      "last_commit": "De-slopify comments and be consistent across the entire repository"
+      "md5": "6a4a3c37e92f9a133729d17431747dfa",
+      "size": 2097470,
+      "lifetime_downloads": 507,
+      "last_commit": "[VALLEYCORE] Download with PortMaster's CA certificates"
     }
   },
   {
@@ -4253,12 +4253,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/starship/starship/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/starship/starship/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/starship.zip",
-      "date_updated": "2026-12-14T20:50",
+      "date_updated": "2026-12-17T23:57",
       "first_seen": "2025-11-11",
-      "md5": "9efd444122b6cbb799ba32a9fe1dca73",
-      "size": 6912310,
-      "lifetime_downloads": 697,
-      "last_commit": "Clean up more comments and documentation, deduplicate build scripts"
+      "md5": "693964cc7b5bf480ef06f1391f818a66",
+      "size": 6912037,
+      "lifetime_downloads": 702,
+      "last_commit": "[STARSHIP] Regenerate sf64.o2r whenever Starship or starship.o2r is newer, and shorten the patcher estimate"
     }
   },
   {
@@ -4300,12 +4300,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/apps/steamlink/steamlink/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/apps/steamlink/steamlink/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/steamlink.zip",
-      "date_updated": "2026-12-14T20:23",
+      "date_updated": "2026-12-18T12:07",
       "first_seen": "2026-01-04",
-      "md5": "3d91c04ea85b685cf871f23ed8ff911a",
-      "size": 21555783,
-      "lifetime_downloads": 412,
-      "last_commit": "De-slopify comments and be consistent across the entire repository"
+      "md5": "0ebf538164913682b7a83d4ef83583dc",
+      "size": 21555839,
+      "lifetime_downloads": 422,
+      "last_commit": "[STEAMLINK] Download with PortMaster's CA certificates"
     }
   },
   {
@@ -4346,12 +4346,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/smb1r/smb1r/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/smb1r/smb1r/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/smb1r.zip",
-      "date_updated": "2026-12-14T20:51",
+      "date_updated": "2026-12-18T12:08",
       "first_seen": "2025-09-15",
-      "md5": "e7a6be6329623f9cb662da218244b1ab",
-      "size": 67780136,
-      "lifetime_downloads": 797,
-      "last_commit": "Clean up more comments and documentation, deduplicate build scripts"
+      "md5": "ee24216881940a63df730f6248147dab",
+      "size": 67780199,
+      "lifetime_downloads": 810,
+      "last_commit": "[SMB1R] Download with PortMaster's CA certificates"
     }
   },
   {
@@ -5059,12 +5059,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/zelda-dusklight/zelda-dusklight/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/zelda-dusklight/zelda-dusklight/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/zelda-dusklight.zip",
-      "date_updated": "2026-12-14T20:25",
+      "date_updated": "2026-12-18T11:13",
       "first_seen": "2026-05-12",
-      "md5": "0c32450fa76eff0edde9b0de91efb917",
-      "size": 39937777,
-      "lifetime_downloads": 986,
-      "last_commit": "De-slopify comments and be consistent across the entire repository"
+      "md5": "01fb84e440c36ee309132c845c78c26d",
+      "size": 39980326,
+      "lifetime_downloads": 991,
+      "last_commit": "[DUSKLIGHT] Update to v2.0.4"
     }
   },
   {
@@ -5293,12 +5293,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/zelda-ladxhd/zelda-ladxhd/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/zelda-ladxhd/zelda-ladxhd/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/zelda-ladxhd.zip",
-      "date_updated": "2026-12-14T20:25",
+      "date_updated": "2026-12-18T12:10",
       "first_seen": "2026-07-09",
-      "md5": "7dfac1175800b30666e32a8795f40220",
-      "size": 1761405,
-      "lifetime_downloads": 853,
-      "last_commit": "De-slopify comments and be consistent across the entire repository"
+      "md5": "091d83e856e31ab6b881d59a4188038e",
+      "size": 1761466,
+      "lifetime_downloads": 864,
+      "last_commit": "[LADXHD] Download with PortMaster's CA certificates"
     }
   },
   {

@@ -44,8 +44,7 @@ fi
 
 # Warn if mk64.o2r is older than Spaghettify or spaghetti.o2r
 if [ -f "$GAMEDIR/mk64.o2r" ]; then
-    if [ -f "$GAMEDIR/Spaghettify" ] && [ "$GAMEDIR/Spaghettify" -nt "$GAMEDIR/mk64.o2r" ] \
-       || [ -f "$GAMEDIR/spaghetti.o2r" ] && [ "$GAMEDIR/spaghetti.o2r" -nt "$GAMEDIR/mk64.o2r" ]; then
+    if [ "$GAMEDIR/Spaghettify" -nt "$GAMEDIR/mk64.o2r" ] || [ "$GAMEDIR/spaghetti.o2r" -nt "$GAMEDIR/mk64.o2r" ]; then
         echo "Notice: mk64.o2r is older than Spaghettify and/or spaghetti.o2r. Forcing regeneration."
         rm -f "$GAMEDIR/mk64.o2r"
         REGEN=1
@@ -60,7 +59,7 @@ if [ ! -f "$GAMEDIR/mk64.o2r" ]; then
         if [ -f "$controlfolder/utils/patcher.txt" ]; then
             export PATCHER_FILE="$GAMEDIR/tools/otrgen"
             export PATCHER_GAME="$(basename "${0%.*}")"
-            export PATCHER_TIME="5 to 10 minutes"
+            export PATCHER_TIME="under a minute"
             export controlfolder
             source "$controlfolder/utils/patcher.txt"
             pid=$(pidof gptokeyb) && [ -n "$pid" ] && $ESUDO kill -9 $pid
