@@ -2930,15 +2930,15 @@
       "min_glibc": null
     },
     "source": {
-      "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/paperboat/paperboat/screenshot.png",
-      "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/paperboat/paperboat/README.md",
-      "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/paperboat.zip",
-      "date_updated": "2026-12-14T20:24",
+      "screenshot_url": "https://raw.githubusercontent.com/CrispyBuns/RHH-Ports/main/ports/released/harbourmasters/paperboat/paperboat/screenshot.png",
+      "readme_url": "https://raw.githubusercontent.com/CrispyBuns/RHH-Ports/main/ports/released/harbourmasters/paperboat/paperboat/README.md",
+      "download_url": "https://github.com/CrispyBuns/RHH-Ports/releases/download/ports-latest/paperboat.zip",
+      "date_updated": "2026-12-31T12:55",
       "first_seen": "2026-09-17",
-      "md5": "9db104c5aa0a248dfc984daa0e467269",
-      "size": 11876820,
+      "md5": "dede8b632769ec475ef49d9ba6da1c33",
+      "size": 11879008,
       "lifetime_downloads": 1113,
-      "last_commit": "De-slopify comments and be consistent across the entire repository"
+      "last_commit": "[PAPERBOAT] Update to 1.0.4"
     }
   },
   {
